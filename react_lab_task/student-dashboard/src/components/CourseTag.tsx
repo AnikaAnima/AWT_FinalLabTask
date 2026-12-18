@@ -1,23 +1,11 @@
-import PropTypes from "prop-types";
-
-interface CourseTagProps {
+interface CourseTagsProps{
     courseName: string;
     color: string;
 }
-
-export default function CourseTag({ courseName, color }: CourseTagProps) {
+export default function CourseTag({courseName, color}: CourseTagsProps){
     return (
-        <span
-            className="course-tag"
-            style={{ backgroundColor: color }}
-        >
+        <span className="course-tag" style={{backgroundColor: color}}>
             {courseName}
         </span>
     );
 }
-
-CourseTag.propTypes = {
-    courseName: PropTypes.string.isRequired,
-    color: PropTypes.string.isRequired,
-};
-

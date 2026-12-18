@@ -1,114 +1,102 @@
+
+import { useEffect } from "react";
+
 import DashboardHeader from "./components/DashboardHeader";
 import StudentCard from "./components/StudentCard";
 import StatBadge from "./components/StatBadge";
+import SearchBar from "./components/SearchBar";
+import SortControls from "./components/SortControl";
+import AddStudentForm from "./components/AddStudentForm";
+
+import { useStudents } from "./context/StudentContext";
+
 import "./App.css";
 
 function App() {
+  const {
+    students,
+    searchQuery,
+    sortOrder,
+    favoriteIds
+  } = useStudents();
 
-    const students = [
-        {
-            name: "Anika",
-            id: "2023-1-60-001",
-            gpa: 3.85,
-            major: "Computer Science",
-            courses: ["React", "Database", "AI"],
-        },
-        {
-            name: "Rahim Ahmed",
-            id: "2023-1-60-002",            
-            gpa: 3.72,
-            major: "Software Engineering",
-            courses: ["Java", "React", "Networking"],
-        },
-        {
-            name: "Nusrat Jahan",
-            id: "2023-1-60-003",
-            gpa: 3.90,
-            major: "Computer Science",
-            courses: ["Python", "AI", "Machine Learning"],
-        },
-        {
-            name: "Tanvir Hasan",
-            id: "2023-1-60-004",
-            gpa: 3.65,
-            major: "Information Technology",
-            courses: ["Web Development", "Database", "Networking"],
-        },
-    ];
+  const filteredStudents = students.filter(student => {
+    const query = searchQuery.toLowerCase().trim();
 
     return (
-        <div className="app-container">
-
-            <DashboardHeader title="Student Dashboard"
-                tagline="Manage students and academic performance"
-            />
-
-            <main className="dashboard-main">
-
-                <section>
-                    <h2>Dashboard Overview</h2>
-
-                    <div className="stats-container">
-
-                        <StatBadge
-                            label="Total Students"
-                            value={students.length}
-                        />
-
-                        <StatBadge
-                            label="Average GPA"
-                            value="3.78"
-                        />
-
-                        <StatBadge
-                            label="Total Courses"
-                            value={12}
-                        />
-
-                    </div>
-                </section>
-
-                <section className="students-section">
-
-                    <h2>Student Information</h2>
-
-                    <div className="students-container">
-
-                        {students.map((student) => (
-                            <StudentCard
-                                key={student.id}
-                                {...student}
-                            />
-                        ))}
-
-                    </div>
-
-                </section>
-
-                <section>
-
-                    <h2>Academic Performance</h2>
-
-                    <div className="stats-container">
-
-                        <StatBadge
-                            label="Average GPA"
-                            value="3.78"
-                        />
-
-                        <StatBadge
-                            label="Completed Credits"
-                            value={90}
-                        />
-
-                    </div>
-
-                </section>
-
-            </main>
-
-        </div>
+      student.name.toLowerCase().includes(query) ||
+      student.major.toLowerCase().includes(query)
     );
+  });
+
+  const sortedStudents = [...filteredStudents].sort((a, b) => {
+    if (sortOrder === "name") {
+      return a.name.localeCompare(b.name);
+    }
+
+    if (sortOrder === "gpa") {
+      return b.gpa - a.gpa;
+    }
+
+    return 0;
+  });
+
+  // Update browser tab title
+  useEffect(() => {
+    document.title = `Dashboard — ${sortedStudents.length} Students`;
+  }, [sortedStudents.length]);
+
+  const averageGPA = students.length > 0
+    ? students.reduce((total, student) => total + student.gpa, 0) / students.length
+    : 0;
+
+  return (
+    <div className="app">
+      <DashboardHeader
+        title="Student Dashboard"
+        tagline="Manage students and academic performance"
+      />
+
+      <main className="dashboard-container" id="home">
+
+        <section className="overview">
+          <h2>Dashboard Overview</h2>
+
+          <div className="overview-stats">
+            <StatBadge label="Total Students" value={students.length} />
+            <StatBadge label="Average GPA" value={averageGPA.toFixed(2)} />
+            <StatBadge label="Total Favorites" value={favoriteIds.length} />
+          </div>
+        </section>
+
+        <section className="filter-section">
+          <h2>Find Students</h2>
+          <SearchBar />
+          <SortControls />
+        </section>
+
+        <section className="students-section" id="students">
+          <h2>Our Students ({sortedStudents.length})</h2>
+
+          {sortedStudents.length === 0 ? (
+            <p className="no-results">No students found!</p>
+          ) : (
+            <div className="student-grid">
+              {sortedStudents.map(student => (
+                <StudentCard
+                  key={student.id}
+                  {...student}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+
+        <AddStudentForm />
+
+      </main>
+    </div>
+  );
 }
 
 export default App;

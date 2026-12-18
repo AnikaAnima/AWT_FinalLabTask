@@ -1,33 +1,32 @@
-import PropTypes from "prop-types";
-
-interface DashboardHeaderProps {
+import { useStudents } from "../context/StudentContext";
+import {useTheme} from "../context/ThemeContext"
+interface DahboardHeaderProps{
     title: string;
     tagline: string;
 }
 
-export default function DashboardHeader({title,tagline}: DashboardHeaderProps) {
-
-    return (
+export default function DashboardHeader({title, tagline}: DahboardHeaderProps){
+    const {theme, toggleTheme} = useTheme();
+    const {favoriteIds} = useStudents();
+    return(
         <header className="dashboard-header">
-
             <div className="header-content">
                 <h1>{title}</h1>
                 <p>{tagline}</p>
             </div>
-
-            <nav>
-                <a href="#">Home</a>
-                <a href="#">Students</a>
-                <a href="#">Courses</a>
-                <a href="#">About</a>
+            <div className="header-action">
+                <span className="favorite-count">{favoriteIds.length}</span>
+                <button className="theme-toggle" onClick={toggleTheme}>
+                    {theme === "light" ? "Dark Mode" : "Light Mode"}
+                </button>
+            </div>
+            <nav className="navbar">
+                <a href="#home">Home</a>
+                <a href="#students">Students</a>
+                <a href="#courses">Courses</a>
+                <a href="#about">About</a>
             </nav>
-
         </header>
     );
+
 }
-
-DashboardHeader.propTypes = {
-    title: PropTypes.string.isRequired,
-    tagline: PropTypes.string.isRequired,
-};
-
