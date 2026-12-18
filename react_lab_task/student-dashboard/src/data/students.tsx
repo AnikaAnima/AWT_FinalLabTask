@@ -1,53 +1,42 @@
+
 import type { student } from "../types/student";
 
 export const studentData: student[] = [
     {
-        id: 101,
-        name: "Rahim Ahmed",
-        avatar: "https://i.pravatar.cc/150?img=12",
-        gpa: 3.85,
+        id: 1,
+        name: "Tanvir Hossain",
+        avatar: "https://i.pravatar.cc/150?img=11",
+        gpa: 3.78,
         major: "Computer Science",
-        credits: 90,
+        credits: 92,
         courses: [
-            { name: "React JS", color: "#dbeafe" },
-            { name: "Database", color: "#dcfce7" },
-            { name: "Networking", color: "#fef3c7" }
+            { name: "C++", color: "#dbeafe" },
+            { name: "Web Development", color: "#dcfce7" },
+            { name: "Operating Systems", color: "#fef3c7" }
         ]
     },
     {
-        id: 102,
-        name: "Karim Hasan",
-        avatar: "https://i.pravatar.cc/150?img=13",
-        gpa: 3.65,
+        id: 2,
+        name: "Samiha ",
+        avatar: "https://i.pravatar.cc/150?img=45",
+        gpa: 3.88,
         major: "Software Engineering",
-        credits: 85,
+        credits: 87,
         courses: [
-            { name: "Java", color: "#fce7f3" },
-            { name: "Spring Boot", color: "#dcfce7" }
+            { name: "JavaScript", color: "#fce7f3" },
+            { name: "Node.js", color: "#dcfce7" }
         ]
     },
     {
-        id: 103,
-        name: "Nusrat Jahan",
-        avatar: "https://i.pravatar.cc/150?img=44",
-        gpa: 3.92,
+        id: 3,
+        name: "Fahim Chowdhury",
+        avatar: "https://i.pravatar.cc/150?img=14",
+        gpa: 3.55,
         major: "Data Science",
-        credits: 96,
+        credits: 78,
         courses: [
             { name: "Python", color: "#dbeafe" },
-            { name: "Machine Learning", color: "#fef3c7" }
-        ]
-    },
-    {
-        id: 104,
-        name: "Sadia Islam",
-        avatar: "https://i.pravatar.cc/150?img=47",
-        gpa: 3.75,
-        major: "Information Technology",
-        credits: 88,
-        courses: [
-            { name: "Cyber Security", color: "#fce7f3" },
-            { name: "Cloud Computing", color: "#dcfce7" }
+            { name: "Data Mining", color: "#fef3c7" }
         ]
     }
 ];
